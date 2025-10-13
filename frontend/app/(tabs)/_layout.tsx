@@ -1,35 +1,55 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { StyleSheet, Text, View } from 'react-native'
+import React from 'react'
+import { Tabs } from 'expo-router'
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
+import AntDesign from '@expo/vector-icons/AntDesign';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
 
+const TabsLayout = () => {
+
+  const colorScheme = useColorScheme();
+  
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+    
+      <Tabs 
+        screenOptions={{
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
-}
+        tabBarActiveTintColor: Colors[colorScheme].tint,
+        tabBarInactiveTintColor: Colors[colorScheme].tabIconDefault,
+        tabBarStyle: {
+          backgroundColor: Colors[colorScheme].background,
+        },
+      }}
+      >
+
+        <Tabs.Screen name="contacts" options = {{
+            headerShown: false,
+            tabBarIcon: ({ color, size }) => (
+              <AntDesign name="book" color={color} size={size}></AntDesign>
+            ),
+          }}>
+        </Tabs.Screen>
+
+        <Tabs.Screen name="network" options = {{
+          headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+              <AntDesign name="deployment-unit" color={color} size={size}></AntDesign>
+            ),
+          }}>
+        </Tabs.Screen>
+
+        <Tabs.Screen name="profile" options = {{
+          headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+              <AntDesign name="idcard" color={color} size={size}></AntDesign>
+            ),
+          }}>
+        </Tabs.Screen>
+
+      </Tabs>
+    )
+  }
+  
+export default TabsLayout

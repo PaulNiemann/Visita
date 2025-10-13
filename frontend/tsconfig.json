@@ -13,5 +13,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-  ]
+, ".archive/components/external-link.tsx", ".archive/components/haptic-tab.tsx", ".archive/components/hello-wave.tsx", ".archive/components/parallax-scroll-view.tsx", ".archive/components/themed-text.tsx", ".archive/components/themed-view.tsx"  ]
 }
